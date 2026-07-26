@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adeeb Ali - Student Result Generator</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f2f2f2;
+        text-align:center;
+        padding:30px;
+    }
+
+    .box{
+        background:white;
+        max-width:600px;
+        margin:auto;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 0 10px gray;
+    }
+
+    h1{
+        color:#2563eb;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:20px;
+    }
+
+    th,td{
+        border:1px solid #ddd;
+        padding:10px;
+    }
+
+    th{
+        background:#2563eb;
+        color:white;
+    }
+
+    .footer{
+        margin-top:20px;
+        color:gray;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Student Result Generator</h1>
+
+<h3>Created By: Adeeb Ali</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Marks</th>
+<th>Grade</th>
+</tr>
+</thead>
+
+<tbody id="result"></tbody>
+
+</table>
+
+</div>
+
+
+<script>
+
+let students = [
+    {
+        name:"Ali",
+        marks:85
+    },
+    {
+        name:"Ahmed",
+        marks:72
+    },
+    {
+        name:"Sara",
+        marks:95
+    },
+    {
+        name:"Usman",
+        marks:60
+    }
+];
+
+
+let output = "";
+
+// Loop ka use
+for(let i = 0; i < students.length; i++){
+
+    let grade;
+
+
+    if(students[i].marks >= 90){
+        grade = "A+";
+    }
+    else if(students[i].marks >= 80){
+        grade = "A";
+    }
+    else if(students[i].marks >= 70){
+        grade = "B";
+    }
+    else if(students[i].marks >= 60){
+        grade = "C";
+    }
+    else{
+        grade = "Fail";
+    }
+
+
+    output += `
+    <tr>
+        <td>${students[i].name}</td>
+        <td>${students[i].marks}</td>
+        <td>${grade}</td>
+    </tr>
+    `;
+
+}
+
+
+document.getElementById("result").innerHTML = output;
+
+
+</script>
+
+
+</body>
+</html>
